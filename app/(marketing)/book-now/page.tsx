@@ -2,6 +2,7 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo/registry";
 import { PageShell, Section } from "@/components/pages/Common";
 import { PriceEstimator } from "@/components/pages/PriceEstimator";
+import { QUOTE_PROMISE } from "@/content/policy";
 
 export const metadata = pageMeta("/book-now/");
 
@@ -10,22 +11,28 @@ export default function BookNowPage() {
     <PageShell
       pageType="pricing"
       crumbs={[{ name: "See your price", path: "/book-now/" }]}
-      h1="See your cleaning price"
-      intro="Choose a service and the number of bedrooms and bathrooms to see your Shellharbour Cleaning price straight away, with GST included. Prices are the same in Shellharbour, Kiama, Dapto and Wollongong, and no name or card is needed to see them."
+      h1="See your starting cleaning price"
+      intro="Choose a service and property size to see the Shellharbour Cleaning starting price straight away, with GST included and the amount excluding GST. Prices are the same in Shellharbour, Kiama, Dapto and Wollongong, and no name or card is needed to see them."
     >
       <PriceEstimator />
-      <Section title="How booking works">
+      <Section title="How quoting works">
         <ol className="max-w-prose list-decimal space-y-2 pl-5">
-          <li>See your price here, with GST included.</li>
-          <li>Choose a day and time window that suits you.</li>
-          <li>Pay upfront or after the clean. If anything is missed, send photos within 24 hours for a free re-clean.</li>
+          <li>See your starting price here, with GST included.</li>
+          <li>
+            <Link href="/contact/" className="text-escarpment underline underline-offset-2">
+              Contact us
+            </Link>{" "}
+            with a short description and photos of the property.
+          </li>
+          <li>We confirm the final quote and scope once we verify the property&apos;s actual size and condition.</li>
         </ol>
+        <p className="mt-4 max-w-prose">{QUOTE_PROMISE}</p>
         <p className="mt-4 max-w-prose rounded-card bg-sand p-4">
-          Online booking with live availability opens shortly. Until then, prices on this page are the prices you will pay, and the{" "}
+          This page is a price estimator only: it does not take bookings or payments. The{" "}
           <Link href="/pricing/" className="text-escarpment underline underline-offset-2">
             full price list
           </Link>{" "}
-          covers every service, including carpet steam cleaning, NDIS cleaning and Airbnb turnovers.
+          covers every service, including carpet steam cleaning, new build cleaning, pressure washing and Airbnb turnovers.
         </p>
       </Section>
     </PageShell>

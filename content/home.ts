@@ -1,19 +1,7 @@
 // Homepage copy (PRD Story 1.6). Every figure comes from lib/pricing/rates.ts.
-// Rules: answer first, published facts only, no unverified safety or insurance claims (LB8 open).
-import {
-  RATES,
-  PRICE_FROM,
-  END_OF_LEASE_MAX_CENTS,
-  EXAMPLE_3BED_2BATH_REGULAR_CENTS,
-  formatAud,
-} from "@/lib/pricing/rates";
-
-const hourly = formatAud(RATES.regularHourlyCents); // $60.50
-const minimum = formatAud(RATES.regularMinimumCents); // $121
-const eolFrom = formatAud(PRICE_FROM["end-of-lease-cleaning"]!); // $190
-const eolTo = formatAud(END_OF_LEASE_MAX_CENTS); // $410
-const example = formatAud(EXAMPLE_3BED_2BATH_REGULAR_CENTS); // $211.75
-const deepFrom = formatAud(PRICE_FROM["deep-cleaning"]!); // $181.50
+// Rules: answer first, published facts only, starting prices only (final quote confirmed after verifying the
+// property), no unverified safety or insurance claims (LB8 open).
+import { PRICE_FROM, PRICE_UNIT, PRICE_TEXT as P, CARPET_RULE } from "@/lib/pricing/rates";
 
 export type HomeService = { slug: string; name: string; fromCents: number | null; unit?: string; href: string; line: string };
 export type Review = { text: string; firstName: string; suburb: string; service: string; date: string; source: string };
@@ -23,7 +11,7 @@ const service = (slug: string, name: string, line: string, unit?: string): HomeS
   slug,
   name,
   fromCents: PRICE_FROM[slug] ?? null,
-  unit,
+  unit: unit ?? PRICE_UNIT[slug],
   href: `/services/${slug}/`,
   line,
 });
@@ -31,12 +19,12 @@ const service = (slug: string, name: string, line: string, unit?: string): HomeS
 export const HOME = {
   h1: "House cleaning in Shellharbour, Kiama, Dapto and Wollongong",
 
-  intro: `Shellharbour Cleaning cleans homes, rentals and small offices across Shellharbour, Kiama, Dapto and Wollongong. A regular clean is ${hourly} an hour including GST, with a ${minimum} minimum that covers the first two hours, and end of lease cleans are a fixed ${eolFrom} to ${eolTo} depending on bedrooms and bathrooms. You see your price before we ask for your name. If we miss something, send photos within 24 hours and we re-clean those areas free.`,
+  intro: `Shellharbour Cleaning cleans homes, rentals, new builds and small offices across Shellharbour, Kiama, Dapto and Wollongong. Regular cleaning starts from ${P.regularFrom} a visit and end of lease cleaning from ${P.eolFrom}, including GST, priced by property size. You see a starting price before we ask for your name, and end of lease cleans carry our conditional bond-clean guarantee with a free re-clean of missed checklist items.`,
 
   trust: [
-    "Every price published, GST included",
-    "Free re-clean if you report within 24 hours",
-    "Pay upfront or after the clean",
+    "Starting prices published, GST included",
+    "Bond-clean guarantee on end of lease cleans",
+    "No extra charges for work within the agreed scope",
     "Bookings 9:00 AM–9:00 PM, 7 days",
   ],
 
@@ -44,34 +32,37 @@ export const HOME = {
     service(
       "end-of-lease-cleaning",
       "End of lease cleaning",
-      `Fixed ${eolFrom} to ${eolTo} by home size, worked to the checklist agents use at the outgoing inspection, with re-clean cover if they flag anything.`,
+      `From ${P.eolFrom} for a studio to ${P.eolTop} for 4 bedrooms, worked to the checklist agents use at the outgoing inspection, with a conditional bond-clean guarantee.`,
     ),
     service(
       "regular-cleaning",
       "Regular house cleaning",
-      `Weekly, fortnightly or monthly visits at ${hourly} an hour. A 3-bedroom, 2-bathroom home costs ${example} a visit.`,
+      `Weekly, fortnightly or monthly visits from ${P.regularFrom} for a studio. A 3-bedroom home starts from ${P.regular3Bed} a visit.`,
     ),
     service(
       "deep-cleaning",
       "Deep cleaning",
-      `From ${deepFrom}, priced by bedrooms and bathrooms. Inside the oven is included, plus skirting boards, light switches and built-up grime.`,
+      `From ${P.deepFrom}, priced by property size and worked to our full end of lease checklist, inside the oven included.`,
     ),
     service(
       "carpet-steam-cleaning",
       "Carpet steam cleaning",
-      "Hot-water extraction priced per room, booked on its own or added to an end of lease clean.",
-      "per room",
+      `Hot-water extraction at ${CARPET_RULE}.`,
     ),
     service(
-      "ndis-cleaning-services",
-      "NDIS cleaning",
-      "Hourly, GST-free cleaning for self-managed NDIS participants, with an invoice that lists our ABN.",
-      "per hour",
+      "new-build-cleaning",
+      "New build cleaning for developers",
+      `${P.perSqm} per m² of covered building area, with window cleaning and pressure washing at the front, back and sides included.`,
+    ),
+    service(
+      "pressure-washing",
+      "Pressure washing",
+      `${P.perSqm} per m² for driveways, paths and patios, with a ${P.drivewayMin} minimum for driveways.`,
     ),
     service(
       "airbnb-cleaning",
       "Airbnb and holiday-let cleaning",
-      `Turnovers from ${minimum}, linen changed for $30 a bedroom, and an urgent slot outside 9 am–9 pm for $50 extra.`,
+      `Turnovers from ${P.airbnbFrom}, linen changed for $30 a bedroom, and an urgent slot outside 9 am–9 pm for $50 extra.`,
     ),
     service(
       "office-cleaning",
@@ -82,16 +73,16 @@ export const HOME = {
 
   steps: [
     {
-      title: "See your price",
-      text: "Pick the service, bedrooms and bathrooms. The price appears straight away, with GST included and nothing added later for travel or call-outs.",
+      title: "See a starting price",
+      text: "Pick the service and property size. A starting price appears straight away, with GST included and nothing added for travel or call-outs.",
     },
     {
-      title: "Choose a day",
-      text: "Pick a date and time window that suits you. You can reschedule free up to 24 hours before the clean starts.",
+      title: "Ask for your quote",
+      text: "Contact us with a short description and photos of the property. We confirm the final quote and scope once we verify its actual size and condition.",
     },
     {
       title: "Check the result",
-      text: "Walk through when we finish. If anything was missed, send photos within 24 hours and we come back to re-clean those areas.",
+      text: "Walk through when we finish. For end of lease cleans, send photos of any missed checklist item within 24 hours and we re-clean those areas.",
     },
   ] as const,
 
@@ -133,7 +124,7 @@ export const HOME = {
   ],
 
   notIncluded:
-    "A standard clean does not cover rubbish removal beyond your bins, pest control, repairs or gardening. Inside the oven, inside the fridge, inside cupboards, interior windows and carpet steam cleaning are add-ons with their own published prices, so you can add only what you need. If the job looks like running over the booked time, your cleaner asks you before doing any extra work.",
+    "A regular clean does not cover rubbish removal beyond your bins, pest control, repairs or gardening. Oven, fridge, window, sliding door and shower screen cleaning and carpet steam cleaning are extras with their own published prices, charged only when they sit outside the agreed scope. We never charge twice for work already in your quote, and anything extra is quoted and approved by you before we start.",
 
   areas: [
     {
@@ -159,28 +150,28 @@ export const HOME = {
   ],
 
   guarantee:
-    "If something on the checklist was missed, tell us within 24 hours of the clean and include photos of the areas. We reply within 48 hours and re-clean those areas at no cost. If you are still unhappy after the re-clean, we refund the clean in full within 15 days.",
+    "End of lease cleans carry our bond-clean guarantee. If an item on the end of lease checklist was missed, send photos within 24 hours of the clean. We reply within 48 hours and re-clean those areas at no cost, and if you are still unhappy after the re-clean, we refund the clean in full within 15 days. We cannot promise the return of your bond, and regular house cleaning has no re-clean guarantee.",
 
   faqs: [
     {
       q: "How much does house cleaning cost in Shellharbour and Wollongong?",
-      a: `A regular house clean is ${hourly} an hour including GST, with a ${minimum} minimum that covers up to two hours. A 3-bedroom, 2-bathroom home is ${example} a visit. Deep cleans start at ${deepFrom}.`,
+      a: `Regular house cleaning starts from ${P.regularFrom} a visit for a studio and ${P.regular3Bed} for 3 bedrooms, including GST. Deep cleans start from ${P.deepFrom}. Larger homes are quoted individually.`,
     },
     {
       q: "How much is an end of lease clean?",
-      a: `End of lease cleaning is a fixed ${eolFrom} to ${eolTo}, set by the number of bedrooms and bathrooms. Carpet steam cleaning and inside-oven cleaning can be added at the published add-on prices.`,
+      a: `End of lease cleaning starts from ${P.eolFrom} for a studio and ${P.eolTop} for 4 bedrooms, including GST. Carpet steam cleaning and other extras outside the checklist are quoted at the published prices.`,
     },
     {
       q: "Which suburbs do you clean?",
-      a: "We clean Shellharbour City, Kiama Municipality, the Dapto district and Wollongong. Check your suburb on the locations page, or enter your postcode when you get a price.",
+      a: "We clean Shellharbour City, Kiama Municipality, the Dapto district and Wollongong. Check your suburb on the locations page.",
     },
     {
       q: "What happens if something is missed?",
-      a: "Send us photos within 24 hours of the clean. We reply within 48 hours and re-clean those areas free. If you are still unhappy after the re-clean, you get a full refund within 15 days.",
+      a: "For end of lease cleans, send us photos within 24 hours of the clean. We reply within 48 hours and re-clean missed checklist items free, and if you are still unhappy after the re-clean, you get a full refund within 15 days. Regular house cleaning has no re-clean guarantee.",
     },
     {
       q: "When do I pay?",
-      a: "You choose: pay when you book, or pay after the clean is finished. Getting a price needs no card. Card payments are processed by Stripe.",
+      a: "You can pay upfront or after the clean, once your final quote is confirmed. The price estimator does not take payments, and seeing a price needs no card.",
     },
     {
       q: "Can I cancel or reschedule?",
@@ -188,7 +179,7 @@ export const HOME = {
     },
     {
       q: "Do prices include GST?",
-      a: "Yes, every price on this site includes GST, except NDIS cleaning, which is GST-free. Each booking comes with a tax invoice showing our ABN.",
+      a: "Yes, every price on this site includes GST. Each job comes with a tax invoice showing our ABN.",
     },
     {
       q: "Is there a call-out or travel fee?",
@@ -196,7 +187,7 @@ export const HOME = {
     },
   ],
 
-  finalCta: "See your price in three taps. No name or card needed until you choose a day.",
+  finalCta: "See a starting price in a few taps, then ask us for your confirmed quote. No name or card needed to see a price.",
 
   reviews: [] as Review[],
   cleaners: [] as Cleaner[],

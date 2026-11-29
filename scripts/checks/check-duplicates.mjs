@@ -11,6 +11,8 @@ export function run(files, ctx) {
     const type = typeOf.get(path);
     if (!type || type === "home") continue;
     for (const p of dom(html).querySelectorAll("p")) {
+      // Policy wording (quote promise, guarantee terms) must be identical everywhere it appears.
+      if (p.hasAttribute("data-shared-copy")) continue;
       const text = p.text.replace(/\s+/g, " ").trim();
       if (words(text) < MIN_WORDS) continue;
       const key = `${type}::${text}`;

@@ -6,9 +6,9 @@ import { HUBS, getHub } from "@/content/locations";
 import { getService } from "@/content/services";
 import { SITE } from "@/config/site";
 import { localBusinessJsonLd } from "@/lib/seo/schema";
-import { RATES, EXAMPLE_3BED_2BATH_REGULAR_CENTS, formatAud } from "@/lib/pricing/rates";
+import { PRICE_TEXT as P } from "@/lib/pricing/rates";
 import { JsonLd } from "@/components/layout/JsonLd";
-import { PageShell, Section, FaqBlock, CtaBand } from "@/components/pages/Common";
+import { PageShell, Section, FaqBlock, CtaBand, QuotePromise } from "@/components/pages/Common";
 
 export const dynamicParams = false;
 
@@ -28,7 +28,7 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
   const others = HUBS.filter((x) => x.slug !== h.slug);
   const priceFaq = {
     q: `How much does a cleaner cost in ${h.name}?`,
-    a: `Regular cleaning is ${formatAud(RATES.regularHourlyCents)} an hour with a ${formatAud(RATES.regularMinimumCents)} minimum, and a 3-bedroom, 2-bathroom home costs ${formatAud(EXAMPLE_3BED_2BATH_REGULAR_CENTS)} a visit. Prices in ${h.name} are the same as the rest of the Illawarra.`,
+    a: `Regular cleaning starts from ${P.regularFrom} a visit for a studio and ${P.regular3Bed} for 3 bedrooms, and end of lease cleaning from ${P.eolFrom}, GST included. Starting prices in ${h.name} are the same as the rest of the Illawarra.`,
   };
   const hubSite = SITE.hubs.find((x) => x.slug === h.slug)!;
 
@@ -55,6 +55,8 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
           })}
         </ul>
       </Section>
+
+      <QuotePromise />
 
       <Section title={`Cleaning in ${h.name}`}>
         <p className="max-w-prose">{h.local}</p>

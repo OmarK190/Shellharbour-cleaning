@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE, isResolved } from "@/config/site";
+import { SERVICES } from "@/content/services";
 
 const COMPANY_LINKS = [
   { href: "/services/", label: "All services" },
@@ -22,7 +23,7 @@ export function Footer() {
   const email = isResolved(SITE.email) ? SITE.email : null;
   return (
     <footer className="bg-deep-water text-paper">
-      <div className="mx-auto grid max-w-content gap-8 px-4 py-12 md:grid-cols-3">
+      <div className="mx-auto grid max-w-content gap-8 px-4 py-12 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-display text-xl font-bold">{SITE.name}</p>
           <p className="mt-2">Cleaning across Shellharbour, Kiama, Dapto and Wollongong, NSW.</p>
@@ -43,6 +44,18 @@ export function Footer() {
           )}
           <p className="mt-2">ABN {SITE.abn}</p>
         </div>
+        <nav aria-label="Services">
+          <p className="font-semibold">Services</p>
+          <ul className="mt-2 space-y-1">
+            {SERVICES.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/services/${s.slug}/`} className="underline-offset-2 hover:underline">
+                  {s.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <nav aria-label="Areas we clean">
           <p className="font-semibold">Areas we clean</p>
           <ul className="mt-2 space-y-1">

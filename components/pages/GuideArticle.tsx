@@ -3,6 +3,8 @@ import type { Guide } from "@/content/guides";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { articleJsonLd, faqJsonLd } from "@/lib/seo/schema";
+import { SharedCopy } from "@/components/pages/Common";
+import { QUOTE_PROMISE } from "@/content/policy";
 
 const fmt = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -76,6 +78,12 @@ export function GuideArticle({ g }: { g: Guide }) {
             )}
           </section>
         ))}
+        {g.pageType !== "glossary" && (
+          <section className="mt-10">
+            <h2 className="text-2xl font-bold md:text-3xl">Our quote promise</h2>
+            <SharedCopy className="mt-3 rounded-card bg-sand p-4">{QUOTE_PROMISE}</SharedCopy>
+          </section>
+        )}
         <aside aria-label="When to call a pro" className="mt-10 rounded-card bg-deep-water p-6 text-paper">
           <p className="font-display text-xl font-bold">When to call a pro</p>
           <p className="mt-2">{g.callAPro.text}</p>

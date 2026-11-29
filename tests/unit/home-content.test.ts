@@ -1,5 +1,5 @@
 import { HOME } from "@/content/home";
-import { PRICE_FROM, formatAud } from "@/lib/pricing/rates";
+import { PRICE_FROM, PRICE_UNIT, formatAud } from "@/lib/pricing/rates";
 
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 
@@ -23,10 +23,10 @@ test("H1 names house cleaning and the four towns", () => {
   for (const t of ["Shellharbour", "Kiama", "Dapto", "Wollongong"]) expect(HOME.h1).toContain(t);
 });
 
-test("intro answers first: towns, price-from and guarantee in the first 100 words", () => {
+test("intro answers first: towns, starting prices and the end of lease guarantee in the first 100 words", () => {
   const first100 = HOME.intro.split(/\s+/).slice(0, 100).join(" ");
-  for (const t of ["Shellharbour", "Kiama", "Dapto", "Wollongong", "$121"]) expect(first100).toContain(t);
-  expect(first100).toMatch(/re-clean/i);
+  for (const t of ["Shellharbour", "Kiama", "Dapto", "Wollongong", "$225", "$300"]) expect(first100).toContain(t);
+  expect(first100).toMatch(/bond-clean guarantee/i);
 });
 
 test("total copy length is 900–1,300 words with 6–8 FAQs", () => {
@@ -44,27 +44,35 @@ test("service tiles link to service pages and use the price module", () => {
     "regular-cleaning",
     "deep-cleaning",
     "carpet-steam-cleaning",
-    "ndis-cleaning-services",
+    "new-build-cleaning",
+    "pressure-washing",
     "airbnb-cleaning",
     "office-cleaning",
   ]);
   for (const s of HOME.services) {
     expect(s.href).toBe(`/services/${s.slug}/`);
     expect(s.fromCents).toBe(PRICE_FROM[s.slug] ?? null);
+    expect(s.unit).toBe(PRICE_UNIT[s.slug]);
   }
 });
 
 test("prices quoted in copy match the price module", () => {
   const text = allText();
   expect(text).toContain(formatAud(PRICE_FROM["regular-cleaning"]!));
-  expect(text).toContain("$60.50");
-  expect(text).toContain("$211.75");
-  expect(text).toContain("$190");
-  expect(text).toContain("$410");
+  for (const p of ["$225", "$450", "$300", "$800", "$5", "$150"]) expect(text).toContain(p);
+  for (const old of ["$60.50", "$211.75", "$190", "$410", "$181.50", "NDIS"]) expect(text).not.toContain(old);
 });
 
-test("guarantee states the published terms", () => {
-  for (const t of [/24 hours/, /photos/, /48 hours/, /re-clean/i, /15 days/]) expect(HOME.guarantee).toMatch(t);
+test("no estimator copy suggests choosing a time or paying online", () => {
+  const steps = HOME.steps.map((s) => `${s.title} ${s.text}`).join(" ");
+  expect(steps).not.toMatch(/choose a day|time window|pay/i);
+  expect(HOME.finalCta).not.toMatch(/choose a day/i);
+});
+
+test("guarantee states the published terms, scoped to end of lease, without promising the bond", () => {
+  for (const t of [/end of lease/i, /24 hours/, /photos/, /48 hours/, /re-clean/i, /15 days/]) expect(HOME.guarantee).toMatch(t);
+  expect(HOME.guarantee).toMatch(/cannot promise the return of your bond/);
+  expect(HOME.guarantee).toMatch(/regular house cleaning has no re-clean guarantee/i);
 });
 
 test("trust strip has at most 4 items", () => {

@@ -1,5 +1,6 @@
 // JSON-LD builders (architecture.md §5). Plain objects; render with <JsonLd>.
 import { SITE, siteUrl, isResolved, BUSINESS_RATING, BUSINESS_PROFILES, type Hub } from "@/config/site";
+import { PRICE_FROM, PRICE_UNIT, PROPERTY_TIERS, tierPriceCents, type TierService } from "@/lib/pricing/rates";
 
 type Json = Record<string, unknown>;
 
@@ -15,7 +16,16 @@ export function organizationJsonLd(): Json {
     url: `${siteUrl()}/`,
     logo: `${siteUrl()}${SITE.logo}`,
     description: SITE.description,
-    knowsAbout: ["House cleaning", "End of lease cleaning", "Deep cleaning", "Carpet steam cleaning", "NDIS cleaning", "Office cleaning"],
+    knowsAbout: [
+      "House cleaning",
+      "End of lease cleaning",
+      "Deep cleaning",
+      "Carpet steam cleaning",
+      "New build cleaning",
+      "Pressure washing",
+      "Airbnb cleaning",
+      "Office cleaning",
+    ],
   };
   if (SITE.foundingDate) o.foundingDate = SITE.foundingDate;
   if (BUSINESS_PROFILES.length) o.sameAs = BUSINESS_PROFILES;
@@ -123,4 +133,38 @@ export function personJsonLd(p: { name: string; role: string; linkedin: string }
     worksFor: { "@id": orgId() },
     sameAs: [p.linkedin],
   };
+}
+
+const TIERED: TierService[] = ["end-of-lease-cleaning", "deep-cleaning", "regular-cleaning"];
+const dollars = (cents: number) => cents / 100;
+
+/**
+ * Offer for a service's published starting price, from the pricing module (GST included).
+ * Tiered services list each property-size tier; area-priced services use a per-m² unit price.
+ * Returns null for services quoted per site.
+ */
+export function serviceOfferJsonLd(slug: string, name: string, url: string): Json | null {
+  const from = PRICE_FROM[slug];
+  if (from === undefined) return null;
+  const base = { "@type": "Offer", name, url, priceCurrency: "AUD" };
+  if ((TIERED as string[]).includes(slug)) {
+    const service = slug as TierService;
+    return {
+      ...base,
+      priceSpecification: PROPERTY_TIERS.map((t) => ({
+        "@type": "PriceSpecification",
+        name: `${t.label}, starting price`,
+        minPrice: dollars(tierPriceCents(service, t.size)),
+        priceCurrency: "AUD",
+        valueAddedTaxIncluded: true,
+      })),
+    };
+  }
+  if (PRICE_UNIT[slug] === "per m²") {
+    return {
+      ...base,
+      priceSpecification: { "@type": "UnitPriceSpecification", price: dollars(from), priceCurrency: "AUD", unitCode: "MTK", unitText: "m²", valueAddedTaxIncluded: true },
+    };
+  }
+  return { ...base, priceSpecification: { "@type": "PriceSpecification", minPrice: dollars(from), priceCurrency: "AUD", valueAddedTaxIncluded: true } };
 }

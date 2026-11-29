@@ -12,7 +12,9 @@ test("facts list states only resolved facts and never placeholders", () => {
   const text = JSON.stringify(facts);
   expect(text).not.toMatch(/LB\d|launch-blocker|undefined|null/);
   expect(text).toContain("81 480 225 391");
-  expect(text).toContain("$121");
+  expect(text).toContain("$300");
+  expect(text).toContain("$225");
+  expect(text).not.toMatch(/NDIS|\$60\.50|\$190/);
 });
 
 test("facts page is registered with a content date", () => {
@@ -25,7 +27,7 @@ test("llms.txt names the brand, links key pages and lists blog posts", () => {
   const txt = buildLlmsTxt();
   expect(txt.startsWith("# Shellharbour Cleaning\n")).toBe(true);
   expect(txt).toMatch(/^> .+Shellharbour, Kiama, Dapto and Wollongong/m);
-  for (const path of ["/facts/", "/blog/end-of-lease-cleaning-cost/", "/blog/does-ndis-cover-cleaning/"]) expect(txt).toContain(path);
-  expect(txt).toContain("$60.50");
-  expect(txt).not.toMatch(/undefined|LB\d/);
+  for (const path of ["/facts/", "/pricing/", "/guarantee/", "/blog/end-of-lease-cleaning-cost/", "/services/new-build-cleaning/", "/services/pressure-washing/"]) expect(txt).toContain(path);
+  expect(txt).toContain("$300");
+  expect(txt).not.toMatch(/undefined|LB\d|NDIS|ndis/);
 });

@@ -48,7 +48,7 @@ export const SITE: {
   phone: blocker("LB4", "New phone number supplied by the owner"),
   address: blocker("LB3", "Illawarra address, or confirm a service-area business with address hidden (set to null)"),
   description:
-    "House, end of lease, deep and carpet cleaning for homes and small businesses in Shellharbour, Kiama, Dapto and Wollongong, NSW, with published prices from $121.",
+    "House, end of lease, deep, carpet and new build cleaning, plus pressure washing, for homes and businesses in Shellharbour, Kiama, Dapto and Wollongong, NSW, with published starting prices.",
   logo: "/brand/logo.png",
   foundingDate: null,
   founder: null,

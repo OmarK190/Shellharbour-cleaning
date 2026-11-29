@@ -5,7 +5,7 @@ import { PageShell, CtaBand } from "@/components/pages/Common";
 
 export const metadata = pageMeta("/services/");
 
-const GROUPS = ["Home", "End of lease", "Carpet", "Specialist", "Commercial"] as const;
+const GROUPS = ["Home", "End of lease", "Carpet", "Specialist", "Commercial", "Outdoor"] as const;
 
 export default function ServicesPage() {
   return (
@@ -13,7 +13,7 @@ export default function ServicesPage() {
       pageType="company"
       crumbs={[{ name: "Services", path: "/services/" }]}
       h1="Cleaning services in Shellharbour, Kiama, Dapto and Wollongong"
-      intro="Shellharbour Cleaning offers regular, deep and end of lease cleaning, carpet steam cleaning, NDIS cleaning, Airbnb turnovers and office cleaning across the Illawarra. Every service has a published price that includes GST, except NDIS cleaning, which is GST-free, and every clean is covered by our free re-clean guarantee."
+      intro="Shellharbour Cleaning offers regular, deep and end of lease cleaning, carpet steam cleaning, new build cleaning for developers, pressure washing, Airbnb turnovers and office cleaning across the Illawarra. Published starting prices include GST, and end of lease cleans carry our conditional bond-clean guarantee."
     >
       {GROUPS.map((group) => {
         const items = SERVICES.filter((s) => s.group === group);
