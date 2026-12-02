@@ -18,6 +18,6 @@ test("FAQ answers are in the HTML without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/");
-  await expect(page.locator("details p").first()).toContainText(/\$60\.50/);
+  await expect(page.locator("details p").first()).toContainText(/\$225/);
   await context.close();
 });

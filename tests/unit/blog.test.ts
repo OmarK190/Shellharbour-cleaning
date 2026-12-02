@@ -5,8 +5,9 @@ import { BANNED_PHRASES } from "../../scripts/checks/lib.mjs";
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const allParagraphs = (p: Post) => [p.answer, ...p.sections.flatMap((s) => s.paragraphs), ...p.faqs.map((f) => f.a)];
 
-test("four launch posts with unique slugs and no dates in URLs", () => {
-  expect(POSTS.length).toBeGreaterThanOrEqual(4);
+test("launch posts (NDIS post retired) with unique slugs and no dates in URLs", () => {
+  expect(POSTS.length).toBeGreaterThanOrEqual(3);
+  expect(POSTS.map((p) => p.slug)).not.toContain("does-ndis-cover-cleaning");
   const slugs = POSTS.map((p) => p.slug);
   expect(new Set(slugs).size).toBe(slugs.length);
   for (const s of slugs) expect(s).toMatch(/^[a-z0-9-]+$/);
@@ -33,7 +34,7 @@ describe.each(POSTS.map((p) => [p.slug, p] as const))("%s", (_slug, post) => {
   test("every paragraph is a self-contained unit: names the brand or a place, and is 35+ words", () => {
     for (const para of post.sections.flatMap((s) => s.paragraphs)) {
       expect(words(para), para.slice(0, 60)).toBeGreaterThanOrEqual(35);
-      expect(para, para.slice(0, 60)).toMatch(/Shellharbour Cleaning|Shellharbour|Kiama|Dapto|Wollongong|Illawarra|NSW|NDIS/);
+      expect(para, para.slice(0, 60)).toMatch(/Shellharbour Cleaning|Shellharbour|Kiama|Dapto|Wollongong|Illawarra|NSW/);
       expect(para.trimStart(), para.slice(0, 60)).not.toMatch(/^(This|It|They|These|That|Also|However)\b/);
     }
   });

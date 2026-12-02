@@ -17,7 +17,7 @@ test("blog post content, TL;DR and Article schema are present without JavaScript
 
 test("blog index links every post and facts page lists the ABN", async ({ page }) => {
   await page.goto("/blog/");
-  await expect(page.locator('main a[href^="/blog/"]')).toHaveCount(4);
+  await expect(page.locator('main a[href^="/blog/"]')).toHaveCount(3);
   await page.goto("/facts/");
   await expect(page.locator("main dl").getByText("81 480 225 391")).toBeVisible();
 });

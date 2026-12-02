@@ -1,9 +1,9 @@
 import type { Post } from "./types";
-import { PRICE_FROM, END_OF_LEASE_MAX_CENTS, formatAud } from "@/lib/pricing/rates";
+import { PRICE_TEXT as P, CARPET_RULE } from "@/lib/pricing/rates";
 
-const from = formatAud(PRICE_FROM["end-of-lease-cleaning"]!); // $190
-const to = formatAud(END_OF_LEASE_MAX_CENTS); // $410
-const carpet = formatAud(PRICE_FROM["carpet-steam-cleaning"]!); // $50
+const from = P.eolFrom; // $300 (studio)
+const to = P.eolTop; // $800 (4 bedrooms)
+const twoBed = P.eol2Bed; // $480
 
 export const endOfLeaseCleaningCost: Post = {
   slug: "end-of-lease-cleaning-cost",
@@ -12,26 +12,26 @@ export const endOfLeaseCleaningCost: Post = {
   h1: "How much does end of lease cleaning cost in Wollongong and the Illawarra?",
   primaryKeyword: "end of lease cleaning cost",
   published: "2026-11-19",
-  updated: "2026-11-19",
+  updated: "2026-11-30",
   author: { name: "Shellharbour Cleaning team", role: "End of lease cleaning, Illawarra" },
-  answer: `End of lease cleaning with Shellharbour Cleaning costs a fixed ${from} to ${to}, including GST, depending on how many bedrooms and bathrooms the home has. The price covers the standard bond-clean checklist across Wollongong, Shellharbour, Kiama and Dapto, with carpet steam cleaning and other extras added only if you choose them.`,
+  answer: `End of lease cleaning with Shellharbour Cleaning starts from ${from} for a studio to ${to} for a four-bedroom home, including GST. The price covers the full bond-clean checklist across Wollongong, Shellharbour, Kiama and Dapto, and the final quote is confirmed once we verify the property's actual size and condition.`,
   tldr: [
-    `Shellharbour Cleaning charges a fixed ${from}–${to} for an end of lease clean, set by bedrooms and bathrooms.`,
-    "Carpet steam cleaning, heavy oven grime and extra rooms are the add-ons that change the final cost most.",
-    "A fixed price plus a written re-clean guarantee costs less overall than a cheap hourly quote that needs a second visit.",
+    `Shellharbour Cleaning's end of lease starting prices run from ${from} (studio) to ${to} (4 bedrooms), set by property size.`,
+    "Carpet steam cleaning and work outside the checklist are the extras that change the final cost most.",
+    "A firm quote plus a written bond-clean guarantee costs less overall than a cheap hourly quote that needs a second visit.",
   ],
   sections: [
     {
       heading: "What does an end of lease clean cost in the Illawarra?",
       paragraphs: [
-        `An end of lease clean booked with Shellharbour Cleaning costs between ${from} and ${to}, including GST, for homes in Wollongong, Shellharbour, Kiama and Dapto. The exact figure is fixed before the booking is confirmed and depends on the number of bedrooms and bathrooms, so a one-bedroom unit sits at the lower end and a large family home sits at the upper end.`,
-        `Marketplace prices for end of lease cleaning in the Illawarra vary far more than fixed-price quotes. Airtasker listings for Shellharbour show end of lease jobs posted between about $150 and $500, and The Quote Yard's South Coast guide puts a bond clean for a two-bedroom unit at $310 to $530 and a three- or four-bedroom house at $480 to $950, so the Shellharbour Cleaning range of ${from} to ${to} sits at or below those figures.`,
+        `An end of lease clean with Shellharbour Cleaning starts from ${from} for a studio, ${P.tier1Bed} for one bedroom, ${twoBed} for two bedrooms, ${P.tier3Bed} for three bedrooms and ${to} for four bedrooms, including GST, for homes in Wollongong, Shellharbour, Kiama and Dapto. Homes with more than four bedrooms are quoted individually.`,
+        `Marketplace prices for end of lease cleaning in the Illawarra vary far more than published starting prices. Airtasker listings for Shellharbour show end of lease jobs posted between about $150 and $500, and The Quote Yard's South Coast guide puts a bond clean for a two-bedroom unit at $310 to $530 and a three- or four-bedroom house at $480 to $950, so the Shellharbour Cleaning two-bedroom starting price of ${twoBed} sits within the South Coast range.`,
       ],
       table: {
         caption: "End of lease cleaning prices in the Illawarra (GST included)",
         head: ["Source", "Price shown", "What the price covers"],
         rows: [
-          ["Shellharbour Cleaning", `${from}–${to} fixed`, "Standard bond-clean checklist, set by bedrooms and bathrooms"],
+          ["Shellharbour Cleaning", `${from}–${to} starting prices`, "Full bond-clean checklist, set by property size"],
           ["Airtasker, Shellharbour listings", "About $150–$500", "Individual job posts; scope set by each tasker"],
           ["The Quote Yard, South Coast guide", "$310–$530 (2-bed unit), $480–$950 (3–4 bed house)", "Indicative ranges, not quotes"],
         ],
@@ -40,23 +40,23 @@ export const endOfLeaseCleaningCost: Post = {
     {
       heading: "What changes the price of a bond clean?",
       paragraphs: [
-        "The biggest factor in the price of a bond clean in Wollongong or Shellharbour is the size of the home, measured by bedrooms and bathrooms, because each bathroom adds shower screens, tiles, grout, toilets and exhaust fans that take time to bring back to inspection standard. Shellharbour Cleaning uses bedrooms and bathrooms as the only inputs to its fixed end of lease price.",
-        `Carpet steam cleaning changes the total more than any other extra on an Illawarra end of lease job. Tenants in NSW should check their lease and the move-in condition report to see whether carpet cleaning is needed, and Shellharbour Cleaning prices carpet steam cleaning from ${carpet} per room so tenants add only the rooms that are carpeted rather than paying a flat carpet fee.`,
-        "The condition of the oven, the amount of mould in bathrooms and how much furniture is still in the home also affect how long an end of lease clean takes in Kiama, Dapto or Wollongong. Shellharbour Cleaning asks tenants to remove furniture and rubbish before the clean, because a cleaner cannot clean floors and skirting boards that are hidden under boxes.",
+        "The biggest factor in the price of a bond clean in Wollongong or Shellharbour is the size of the home, from a studio to four bedrooms, because every extra room adds floors, skirting boards, wardrobes and window sills that take time to bring back to inspection standard. Shellharbour Cleaning uses property size to set its end of lease starting price.",
+        `Carpet steam cleaning changes the total more than any other extra on an Illawarra end of lease job. Tenants in NSW should check their lease and the move-in condition report to see whether carpet cleaning is needed, and Shellharbour Cleaning prices carpet steam cleaning at ${CARPET_RULE}, so tenants pay only for the rooms that are carpeted.`,
+        "The actual condition of the property also matters in Kiama, Dapto or Wollongong. Shellharbour Cleaning bases the first quote on the tenant's description and photos, then confirms the final quote and scope once the property's actual size and condition are verified, and asks tenants to remove furniture and rubbish before the clean.",
       ],
     },
     {
-      heading: "Is a fixed price or an hourly rate cheaper for end of lease cleaning?",
+      heading: "Is a firm quote or an hourly rate cheaper for end of lease cleaning?",
       paragraphs: [
-        `A fixed end of lease price is usually cheaper overall for tenants in the Illawarra because the risk of the job running over sits with the cleaning company, not the tenant. Shellharbour Cleaning quotes a fixed ${from} to ${to} by home size, so a tenant in Shellharbour or Wollongong knows the full cost before the cleaner arrives and does not pay more if the oven takes longer than expected.`,
-        "An hourly end of lease quote can look cheaper in Wollongong until the clean runs past the estimated hours or the property manager asks for a second visit. Tenants comparing quotes should ask whether the price is fixed, what the checklist covers, and whether a free re-clean is included if the agent flags something at the final inspection.",
+        "A firm end of lease quote is usually cheaper overall for tenants in the Illawarra because the risk of the job running over sits with the cleaning company, not the tenant. Shellharbour Cleaning keeps its confirmed quote firm, with no extra charges for work within the agreed scope, so a tenant in Shellharbour or Wollongong does not pay more if the oven takes longer than expected.",
+        "An hourly end of lease quote can look cheaper in Wollongong until the clean runs past the estimated hours or the property manager asks for a second visit. Tenants comparing quotes should ask whether the price is firm, what the checklist covers, and what the guarantee conditions are if the agent flags something at the final inspection.",
       ],
     },
     {
       heading: "What does the Shellharbour Cleaning end of lease price include?",
       paragraphs: [
-        "The Shellharbour Cleaning end of lease price includes the kitchen benchtops, splashback, cupboard fronts, stovetop, range hood and sink, every bathroom's shower, tiles, toilet, vanity and mirror, and the bedrooms, living areas, laundry and hallways, with skirting boards, door frames and light switches wiped and floors vacuumed and mopped throughout the home.",
-        "Extras that sit outside the standard Shellharbour Cleaning end of lease checklist include carpet steam cleaning, inside the fridge, inside cupboards, interior windows and wall spot-cleaning beyond light marks. Each extra has its own published price, so a tenant in Kiama or Dapto can see exactly what each addition costs before booking rather than finding it on the invoice.",
+        "The Shellharbour Cleaning end of lease price includes the kitchen benchtops, cupboards inside and out, stovetop, range hood, oven and sink, every bathroom's shower screen, tiles, toilet, vanity and mirror, and the bedrooms, living areas, laundry and hallways, with wardrobes, window sills, skirting boards and light switches wiped and floors vacuumed and mopped.",
+        `Extras outside the Shellharbour Cleaning end of lease checklist include carpet steam cleaning, fridge cleaning from ${P.fridgeSingle}, window cleaning at ${P.window} a window and sliding glass doors at ${P.slidingDoor} a door. Work already on the checklist is never charged twice, and any extra a tenant in Kiama or Dapto asks for is quoted and approved before it starts.`,
       ],
     },
     {
@@ -69,36 +69,36 @@ export const endOfLeaseCleaningCost: Post = {
     {
       heading: "What happens if the agent is not happy after the clean?",
       paragraphs: [
-        "If a property manager in the Illawarra flags something after a Shellharbour Cleaning end of lease clean, the tenant sends photos of the areas within 24 hours and Shellharbour Cleaning replies within 48 hours and re-cleans those areas at no cost. If the tenant is still unhappy after the re-clean, Shellharbour Cleaning refunds the clean in full within 15 days.",
+        "If a property manager in the Illawarra flags a missed checklist item after a Shellharbour Cleaning end of lease clean, the tenant sends photos within 24 hours of the clean and Shellharbour Cleaning replies within 48 hours and re-cleans those areas at no cost, refunding the clean within 15 days if the tenant is still unhappy. The bond decision itself rests with the landlord or property manager.",
         "Bond disputes in NSW are handled through NSW Fair Trading's Rental Bonds Online and, where a tenant and landlord cannot agree, the NSW Civil and Administrative Tribunal. A written cleaning checklist and a tax invoice from Shellharbour Cleaning give a tenant in Wollongong, Shellharbour, Kiama or Dapto clear evidence of what was cleaned and when.",
       ],
     },
   ],
   callAPro: {
-    text: `Moving out of a home in Wollongong, Shellharbour, Kiama or Dapto? See your fixed end of lease price from ${from} in three taps, with a free re-clean if the agent flags anything.`,
+    text: `Moving out of a home in Wollongong, Shellharbour, Kiama or Dapto? See your end of lease starting price from ${from} in a few taps, backed by our conditional bond-clean guarantee.`,
     href: "/services/end-of-lease-cleaning/",
     label: "End of lease cleaning prices",
   },
   faqs: [
     {
       q: "How much is a bond clean for a 2-bedroom unit in Wollongong?",
-      a: `A bond clean for a two-bedroom unit with Shellharbour Cleaning sits toward the lower end of the fixed ${from} to ${to} range, with the exact figure set by the number of bathrooms and shown before you book.`,
+      a: `A bond clean for a two-bedroom unit with Shellharbour Cleaning starts from ${twoBed}, including GST. The final quote is confirmed once we verify the property's actual size and condition.`,
     },
     {
       q: "Does end of lease cleaning include carpet cleaning?",
-      a: `No. Carpet steam cleaning is an add-on priced from ${carpet} per room, so you only pay for the rooms that have carpet.`,
+      a: `No. Carpet steam cleaning is an extra at ${CARPET_RULE}.`,
     },
     {
       q: "How long does an end of lease clean take?",
-      a: "A small unit usually takes a few hours and a large house can take most of a day, depending on bedrooms, bathrooms and the oven and bathroom condition. Shellharbour Cleaning prices by home size, so the time taken does not change the price.",
+      a: "A small unit usually takes a few hours and a large house can take most of a day, depending on property size and condition. Shellharbour Cleaning prices by property size, so the time taken does not change a confirmed quote.",
     },
     {
       q: "Is GST included in the price?",
-      a: "Yes. Every Shellharbour Cleaning price includes GST, and each booking comes with a tax invoice showing the business ABN.",
+      a: "Yes. Every Shellharbour Cleaning price includes GST, and each job comes with a tax invoice showing the business ABN.",
     },
     {
       q: "When should I book my end of lease clean?",
-      a: "Book the clean for after furniture is removed and a day or two before the final inspection, so there is time for a free re-clean if the agent asks for one.",
+      a: "Book the clean for after furniture is removed and a day or two before the final inspection, so a missed checklist item can be reported within the 24-hour guarantee window.",
     },
   ],
   sources: [

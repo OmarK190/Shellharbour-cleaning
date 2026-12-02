@@ -20,7 +20,7 @@ export default function ReviewsPage() {
             Shellharbour Cleaning has only just started taking bookings, so there are no reviews to show yet. Rather than borrow reviews
             from elsewhere, we will add each new review here with the suburb and service it relates to. In the meantime, our{" "}
             <Link href="/guarantee/" className="text-escarpment underline underline-offset-2">
-              re-clean guarantee
+              bond-clean guarantee
             </Link>{" "}
             and{" "}
             <Link href="/pricing/" className="text-escarpment underline underline-offset-2">

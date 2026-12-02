@@ -1,140 +1,195 @@
-// Service pages v1 (PRD FR10–FR12). Full 14-section pages arrive in Epic 3; v1 states only published facts.
-import { RATES, PRICE_FROM, END_OF_LEASE_MAX_CENTS, EXAMPLE_3BED_2BATH_REGULAR_CENTS, formatAud } from "@/lib/pricing/rates";
+// Service pages (PRD FR10–FR12). Every price comes from lib/pricing/rates.ts; quote and guarantee
+// wording comes from content/policy.ts; End of Lease and Deep share content/checklist.ts.
+import { PRICE_TEXT as P, CARPET_RULE, EXTRAS_LIST } from "@/lib/pricing/rates";
 import { HOME } from "@/content/home";
+import { END_OF_LEASE_CHECKLIST, QUOTE_ONLY_ITEMS } from "@/content/checklist";
+import { GUARANTEE } from "@/content/policy";
 
-const hourly = formatAud(RATES.regularHourlyCents);
-const minimum = formatAud(RATES.regularMinimumCents);
-const eolFrom = formatAud(PRICE_FROM["end-of-lease-cleaning"]!);
-const eolTo = formatAud(END_OF_LEASE_MAX_CENTS);
-const example = formatAud(EXAMPLE_3BED_2BATH_REGULAR_CENTS);
-const deepFrom = formatAud(PRICE_FROM["deep-cleaning"]!);
-const carpet = formatAud(PRICE_FROM["carpet-steam-cleaning"]!);
-const ndis = formatAud(PRICE_FROM["ndis-cleaning-services"]!);
+export type ServiceGroup = "Home" | "End of lease" | "Carpet" | "Specialist" | "Commercial" | "Outdoor";
 
 export type ServiceContent = {
   slug: string;
   name: string;
-  group: "Home" | "End of lease" | "Carpet" | "Specialist" | "Commercial";
+  group: ServiceGroup;
   title: string; // ≤ 60
   description: string; // ≤ 155
   h1: string;
   intro: string;
   price: string;
+  /** True when the page shows published prices, so it carries the quote promise. */
+  priced: boolean;
+  /** Main call to action: the estimator for tiered services, otherwise a quote enquiry. */
+  cta: { href: string; label: string };
   whoFor: string[];
   includes: { name: string; tasks: string[] }[];
+  /** Items that are never assumed in the starting price and are quoted specifically. */
+  quoteOnly?: string[];
   addOns: string[];
+  guarantee: string;
   faqs: { q: string; a: string }[];
 };
 
-const ADD_ONS = [
-  "Inside the oven (included in deep cleans)",
-  "Inside the fridge",
-  "Inside cupboards",
-  "Interior windows",
-  `Carpet steam cleaning from ${carpet} per room`,
-];
+const extras = (exclude: string[] = []) => EXTRAS_LIST.filter((e) => !exclude.includes(e.name)).map((e) => `${e.name}: ${e.price}`);
 
-const CORE_FAQS = [
-  {
-    q: "Do prices include GST?",
-    a: "Yes. Every Shellharbour Cleaning price includes GST except NDIS cleaning, which is GST-free. Each booking comes with a tax invoice showing our ABN.",
-  },
-  {
-    q: "What if something is missed?",
-    a: "Send photos within 24 hours and we re-clean those areas free. The full terms are on our guarantee page.",
-  },
-];
+/** Already on the End of Lease and Deep checklist, so never charged again on those cleans. */
+const ON_EOL_CHECKLIST = ["Two-stage oven cleaning", "Window sill cleaning", "Range top degreasing", "Shower screen soap scum and hard-water mark removal"];
+
+const GST_FAQ = {
+  q: "Do prices include GST?",
+  a: "Yes. Every Shellharbour Cleaning price includes GST, and each job comes with a tax invoice showing our ABN.",
+};
+const SCOPE_FAQ = {
+  q: "Will the price change on the day?",
+  a: "Not for work within the agreed scope. Anything outside that scope is quoted separately and approved by you before we start.",
+};
+
+const estimator = (slug: string) => ({ href: `/book-now/?service=${slug}`, label: "See my price" });
+const enquiry = (slug: string) => ({ href: `/contact/?service=${slug}`, label: "Ask for a quote" });
 
 export const SERVICES: ServiceContent[] = [
   {
     slug: "end-of-lease-cleaning",
     name: "End of lease cleaning",
     group: "End of lease",
-    title: "End of Lease Cleaning Illawarra | Fixed $190–$410",
-    description: `Fixed-price end of lease and bond cleaning in Wollongong, Shellharbour, Kiama and Dapto: ${eolFrom}–${eolTo} by home size, free re-clean if needed.`,
+    title: "End of Lease Cleaning Illawarra | From $300",
+    description: `End of lease and bond cleaning in Wollongong, Shellharbour, Kiama and Dapto from ${P.eolFrom} for a studio to ${P.eolTop} for 4 bedrooms, GST included.`,
     h1: "End of lease cleaning",
-    intro: `Shellharbour Cleaning's end of lease cleaning, also called bond or vacate cleaning, costs a fixed ${eolFrom} to ${eolTo} including GST, set by bedrooms and bathrooms, for rentals in Wollongong, Shellharbour, Kiama and Dapto. If the property manager flags anything, send photos within 24 hours and we re-clean those areas free.`,
-    price: `${eolFrom}–${eolTo} fixed, by bedrooms and bathrooms`,
-    whoFor: ["Tenants moving out who want their bond back", "Landlords preparing a property for new tenants", "Property managers who need a vacate clean booked to a deadline"],
-    includes: HOME.rooms,
-    addOns: ADD_ONS,
+    intro: `Shellharbour Cleaning's end of lease cleaning, also called bond or vacate cleaning, starts from ${P.eolFrom} for a studio and ${P.eolTop} for a four-bedroom home, including GST, for rentals in Wollongong, Shellharbour, Kiama and Dapto. Every end of lease clean carries our conditional bond-clean guarantee.`,
+    price: `From ${P.eolFrom} (studio) to ${P.eolTop} (4 bedrooms)`,
+    priced: true,
+    cta: estimator("end-of-lease-cleaning"),
+    whoFor: ["Tenants moving out of a rental", "Landlords preparing a property for new tenants", "Property managers who need a vacate clean booked to a deadline"],
+    includes: END_OF_LEASE_CHECKLIST,
+    quoteOnly: QUOTE_ONLY_ITEMS,
+    addOns: extras(ON_EOL_CHECKLIST),
+    guarantee: `${GUARANTEE.endOfLease} ${GUARANTEE.noBondPromise}`,
     faqs: [
-      { q: "What does an end of lease clean cost?", a: `A fixed ${eolFrom} to ${eolTo}, including GST, depending on bedrooms and bathrooms. Carpet steam cleaning is added per room.` },
-      { q: "Is carpet cleaning included?", a: `No. Carpet steam cleaning is an add-on from ${carpet} per room, so you only pay for carpeted rooms.` },
-      ...CORE_FAQS,
+      { q: "What does an end of lease clean cost?", a: `From ${P.eolFrom} for a studio, ${P.eol2Bed} for 2 bedrooms and ${P.eolTop} for 4 bedrooms, including GST. Larger homes are quoted individually.` },
+      { q: "Is carpet cleaning included?", a: `No. Carpet steam cleaning is an extra: ${CARPET_RULE}.` },
+      { q: "Do you guarantee my bond back?", a: `No. ${GUARANTEE.noBondPromise} What we do guarantee is the clean itself, under the conditions on our guarantee page.` },
+      GST_FAQ,
+      SCOPE_FAQ,
     ],
   },
   {
     slug: "regular-cleaning",
     name: "Regular house cleaning",
     group: "Home",
-    title: "Regular House Cleaning Illawarra | $60.50 an Hour",
-    description: `Weekly, fortnightly or monthly house cleaning in Wollongong, Shellharbour, Kiama and Dapto at ${hourly} an hour. A 3-bed, 2-bath clean is ${example}.`,
+    title: "Regular House Cleaning Illawarra | From $225",
+    description: `Weekly, fortnightly or monthly house cleaning in Wollongong, Shellharbour, Kiama and Dapto from ${P.regularFrom} a visit for a studio, GST included.`,
     h1: "Regular house cleaning",
-    intro: `Regular house cleaning from Shellharbour Cleaning costs ${hourly} an hour including GST, with a ${minimum} minimum covering the first two hours, for homes in Wollongong, Shellharbour, Kiama and Dapto. A three-bedroom, two-bathroom home costs ${example} a visit, booked weekly, fortnightly or monthly.`,
-    price: `${hourly}/hr, ${minimum} minimum; ${example} for 3 bed, 2 bath`,
+    intro: `Regular house cleaning from Shellharbour Cleaning starts from ${P.regularFrom} a visit for a studio and ${P.regular3Bed} for a three-bedroom home, including GST, for homes in Wollongong, Shellharbour, Kiama and Dapto, booked weekly, fortnightly or monthly.`,
+    price: `From ${P.regularFrom} (studio) to ${P.regularTop} (4 bedrooms)`,
+    priced: true,
+    cta: estimator("regular-cleaning"),
     whoFor: ["Households who want the same clean every week or fortnight", "Busy families and working couples", "Older residents who want help keeping on top of the home"],
     includes: HOME.rooms,
-    addOns: ADD_ONS,
+    addOns: extras(),
+    guarantee: `${GUARANTEE.regular} ${GUARANTEE.consumerLaw}`,
     faqs: [
-      { q: "Is there a weekly or fortnightly discount?", a: `No frequency discount is published. Every visit is ${hourly} an hour, and frequent cleans usually take less time.` },
-      { q: "Is there a minimum booking?", a: `Yes, ${minimum}, which covers the first two hours.` },
-      ...CORE_FAQS,
+      { q: "How is regular cleaning priced?", a: `By property size, from ${P.regularFrom} a visit for a studio to ${P.regularTop} for 4 bedrooms, GST included. Larger homes are quoted individually.` },
+      { q: "Is there a weekly or fortnightly discount?", a: "No frequency discount is published. Every visit is priced by property size." },
+      { q: "Is there a re-clean guarantee?", a: `${GUARANTEE.regular} ${GUARANTEE.consumerLaw}` },
+      GST_FAQ,
+      SCOPE_FAQ,
     ],
   },
   {
     slug: "deep-cleaning",
     name: "Deep cleaning",
     group: "Home",
-    title: "Deep Cleaning Illawarra | From $181.50, Oven Included",
-    description: `Deep cleaning in Wollongong, Shellharbour, Kiama and Dapto from ${deepFrom}, priced by bedrooms and bathrooms. Inside the oven included.`,
+    title: "Deep Cleaning Illawarra | From $300, Oven Included",
+    description: `Deep cleaning in Wollongong, Shellharbour, Kiama and Dapto from ${P.deepFrom}, priced by property size and worked to our full end of lease checklist.`,
     h1: "Deep cleaning",
-    intro: `A deep clean from Shellharbour Cleaning starts at ${deepFrom} including GST and is priced by bedrooms and bathrooms at one and a half times the regular clean, for homes in Wollongong, Shellharbour, Kiama and Dapto. Inside the oven is included, along with skirting boards, door frames, light switches and built-up grime.`,
-    price: `From ${deepFrom}, by bedrooms and bathrooms`,
+    intro: `A deep clean from Shellharbour Cleaning starts from ${P.deepFrom} for a studio and ${P.eolTop} for a four-bedroom home, including GST, for homes in Wollongong, Shellharbour, Kiama and Dapto. A deep clean follows the same checklist as our end of lease clean, including inside the oven, cupboards, skirting boards and built-up grime.`,
+    price: `From ${P.deepFrom} (studio) to ${P.eolTop} (4 bedrooms)`,
+    priced: true,
+    cta: estimator("deep-cleaning"),
     whoFor: ["Homes that have not had a professional clean for a while", "Spring cleans and before-visitor cleans", "A first clean before switching to regular visits"],
-    includes: HOME.rooms,
-    addOns: ADD_ONS.filter((a) => !a.startsWith("Inside the oven")),
+    includes: END_OF_LEASE_CHECKLIST,
+    quoteOnly: QUOTE_ONLY_ITEMS,
+    addOns: extras(ON_EOL_CHECKLIST),
+    guarantee: GUARANTEE.consumerLaw,
     faqs: [
-      { q: "How is a deep clean priced?", a: `At 1.5 times the regular whole-home price for your bedrooms and bathrooms, from ${deepFrom}.` },
-      { q: "Is the oven included?", a: "Yes, inside-oven cleaning is included in every deep clean." },
-      ...CORE_FAQS,
+      { q: "How is a deep clean priced?", a: `By property size, at the same price as an end of lease clean: from ${P.deepFrom} for a studio to ${P.eolTop} for 4 bedrooms.` },
+      { q: "Is the oven included?", a: "Yes. Cleaning inside the oven, including racks and door glass, is on the deep clean checklist and is never charged again as an extra." },
+      { q: "How is it different from an end of lease clean?", a: "The checklist and price are the same. The bond-clean guarantee applies to end of lease cleans only." },
+      GST_FAQ,
+      SCOPE_FAQ,
     ],
   },
   {
     slug: "carpet-steam-cleaning",
     name: "Carpet steam cleaning",
     group: "Carpet",
-    title: "Carpet Steam Cleaning Illawarra | From $50 a Room",
-    description: `Carpet steam cleaning in Wollongong, Shellharbour, Kiama and Dapto from ${carpet} per room with Shellharbour Cleaning, on its own or with an end of lease clean.`,
+    title: "Carpet Steam Cleaning Illawarra | From $70 a Room",
+    description: `Carpet steam cleaning in Wollongong, Shellharbour, Kiama and Dapto: ${P.carpet1to3} a room for 1–3 rooms (${P.carpetMin} minimum), ${P.carpet4Plus} a room from 4 rooms.`,
     h1: "Carpet steam cleaning",
-    intro: `Carpet steam cleaning from Shellharbour Cleaning starts at ${carpet} per room including GST for homes in Wollongong, Shellharbour, Kiama and Dapto. Book it on its own or add it to an end of lease clean so the carpets are done on the same visit as the rest of the property.`,
-    price: `From ${carpet} per room`,
+    intro: `Carpet steam cleaning from Shellharbour Cleaning costs ${CARPET_RULE}, including GST, for homes in Wollongong, Shellharbour, Kiama and Dapto. Book it on its own or add it to an end of lease clean so the carpets are done on the same visit as the rest of the property.`,
+    price: `${P.carpet1to3} a room for 1–3 rooms (${P.carpetMin} minimum); ${P.carpet4Plus} a room from 4 rooms`,
+    priced: true,
+    cta: estimator("carpet-steam-cleaning"),
     whoFor: ["Tenants whose lease or condition report calls for clean carpets", "Homes with pets, children or high-traffic hallways", "Owners preparing a home for sale or new tenants"],
     includes: [{ name: "Each carpeted room", tasks: ["Pre-treatment of everyday marks", "Hot-water extraction across the whole carpet", "Edges and corners cleaned", "Drying advice before we leave"] }],
+    quoteOnly: ["Heavy carpet stains or pet accidents (assessed and quoted before treatment)"],
     addOns: ["End of lease cleaning", "Deep cleaning"],
+    guarantee: GUARANTEE.consumerLaw,
     faqs: [
-      { q: "How much does carpet cleaning cost?", a: `From ${carpet} per carpeted room, GST included. Heavy stains are assessed before treatment.` },
+      { q: "How much does carpet cleaning cost?", a: `${CARPET_RULE}, GST included. One or two rooms cost ${P.carpetMin}, three rooms ${P.carpet3Rooms} and four rooms ${P.carpet4Rooms}.` },
       { q: "How long does carpet take to dry?", a: "Usually a few hours, depending on airflow, humidity and carpet type." },
-      ...CORE_FAQS,
+      GST_FAQ,
+      SCOPE_FAQ,
     ],
   },
   {
-    slug: "ndis-cleaning-services",
-    name: "NDIS cleaning",
-    group: "Specialist",
-    title: "NDIS Cleaning Services Illawarra | $55/hr GST-free",
-    description: `NDIS cleaning for self-managed participants in Wollongong, Shellharbour, Kiama and Dapto at ${ndis} an hour, GST-free, with invoices showing our ABN.`,
-    h1: "NDIS cleaning services",
-    intro: `Shellharbour Cleaning provides NDIS cleaning for self-managed participants in Wollongong, Shellharbour, Kiama and Dapto at ${ndis} an hour, GST-free. Each visit covers the household tasks you need help with, and every booking produces a tax invoice with our ABN that you can claim from your NDIS funding.`,
-    price: `${ndis}/hr, GST-free (self-managed plans)`,
-    whoFor: ["Self-managed NDIS participants", "Carers and family members booking on a participant's behalf", "Support coordinators arranging regular household help"],
-    includes: [{ name: "Household tasks", tasks: ["Kitchen and bathroom cleaning", "Vacuuming and mopping", "Dusting surfaces", "Changing bed linen", "Tasks agreed at the first visit"] }],
-    addOns: [],
+    slug: "new-build-cleaning",
+    name: "New build cleaning for developers",
+    group: "Commercial",
+    title: "New Build Cleaning for Developers | $5 per m²",
+    description: `New build cleaning for developers in Wollongong, Shellharbour, Kiama and Dapto at ${P.perSqm} per m² of covered area, windows and pressure washing included.`,
+    h1: "New build cleaning for developers",
+    intro: `Shellharbour Cleaning cleans new builds for developers and builders in Wollongong, Shellharbour, Kiama and Dapto at ${P.perSqm} per square metre of covered building area, including GST. The price includes window cleaning and pressure washing at the front, back and sides of the building.`,
+    price: `${P.perSqm} per m² of covered building area`,
+    priced: true,
+    cta: enquiry("new-build-cleaning"),
+    whoFor: ["Developers handing over new homes, townhouses or units", "Builders preparing a property for final inspection or sale", "Owners moving into a newly completed home"],
+    includes: [
+      {
+        name: "Included in the price",
+        tasks: ["Window cleaning", "Pressure washing at the front, back and sides", "Builders' dust removed across the covered building area", "Final scope confirmed in your written quote"],
+      },
+    ],
+    addOns: ["Carpet steam cleaning"],
+    guarantee: GUARANTEE.consumerLaw,
     faqs: [
-      { q: "Does the NDIS cover cleaning?", a: "It can, when cleaning is reasonable and necessary because of your disability, usually under Core Supports. Check your plan or ask your support coordinator." },
-      { q: "Is NDIS cleaning GST-free?", a: `Yes. Shellharbour Cleaning charges ${ndis} an hour with no GST for NDIS participants.` },
-      { q: "Can I use Shellharbour Cleaning if my plan is NDIA-managed?", a: "Shellharbour Cleaning currently serves self-managed participants. NDIA-managed plans generally need registered providers." },
-      CORE_FAQS[1],
+      { q: "How is new build cleaning priced?", a: `At ${P.perSqm} per square metre of covered building area, GST included. A 200 m² building is ${P.newBuild200}.` },
+      { q: "Is pressure washing included?", a: `Yes. Pressure washing at the front, back and sides is included, and the ${P.drivewayMin} driveway minimum for standalone pressure washing does not apply to it.` },
+      { q: "Are windows included?", a: "Yes. Window cleaning is included in the new build price." },
+      GST_FAQ,
+      SCOPE_FAQ,
+    ],
+  },
+  {
+    slug: "pressure-washing",
+    name: "Pressure washing",
+    group: "Outdoor",
+    title: "Pressure Washing Illawarra | $5 per m², GST Included",
+    description: `Pressure washing in Wollongong, Shellharbour, Kiama and Dapto at ${P.perSqm} per m², GST included, with a ${P.drivewayMin} minimum for driveways.`,
+    h1: "Pressure washing",
+    intro: `Pressure washing from Shellharbour Cleaning costs ${P.perSqm} per square metre, including GST, for homes and businesses in Wollongong, Shellharbour, Kiama and Dapto. Driveways carry a ${P.drivewayMin} minimum, so a 20 m² driveway is ${P.driveway20} and a 40 m² driveway is ${P.driveway40}.`,
+    price: `${P.perSqm} per m²; ${P.drivewayMin} minimum for driveways`,
+    priced: true,
+    cta: enquiry("pressure-washing"),
+    whoFor: ["Households with a stained or slippery driveway", "Owners preparing a home for sale or new tenants", "Businesses with a shopfront or car park entry"],
+    includes: [{ name: "Each job", tasks: ["Area measured and priced per square metre", "Hard outdoor surfaces pressure washed", "Final scope confirmed in your written quote"] }],
+    quoteOnly: ["Heavy oil stains (quoted specifically)"],
+    addOns: ["Window cleaning", "End of lease cleaning"],
+    guarantee: GUARANTEE.consumerLaw,
+    faqs: [
+      { q: "How much does pressure washing cost?", a: `${P.perSqm} per square metre, GST included, with a ${P.drivewayMin} minimum for driveways.` },
+      { q: "What does a driveway cost?", a: `A 20 m² driveway is ${P.driveway20} (the minimum) and a 40 m² driveway is ${P.driveway40}.` },
+      GST_FAQ,
+      SCOPE_FAQ,
     ],
   },
   {
@@ -142,17 +197,21 @@ export const SERVICES: ServiceContent[] = [
     name: "Airbnb and holiday-let cleaning",
     group: "Specialist",
     title: "Airbnb Cleaning Kiama & Illawarra | From $121",
-    description: `Airbnb and holiday-let turnovers in Kiama, Shellharbour, Wollongong and Dapto from ${minimum}, linen $30 a bedroom, urgent slots outside 9 am–9 pm for $50 extra.`,
+    description: `Airbnb and holiday-let turnovers in Kiama, Shellharbour, Wollongong and Dapto from ${P.airbnbFrom}, linen $30 a bedroom, urgent slots outside 9 am–9 pm for $50 extra.`,
     h1: "Airbnb and holiday-let cleaning",
-    intro: `Shellharbour Cleaning turns over Airbnb and holiday lets in Kiama, Shellharbour, Wollongong and Dapto from ${minimum} including GST. Linen is changed for $30 a bedroom, and an urgent turnover outside 9 am to 9 pm is $50 extra, so hosts know the cost of each changeover before guests arrive.`,
-    price: `From ${minimum}; linen $30 per bedroom; urgent +$50`,
+    intro: `Shellharbour Cleaning turns over Airbnb and holiday lets in Kiama, Shellharbour, Wollongong and Dapto from ${P.airbnbFrom} including GST. Linen is changed for $30 a bedroom, and an urgent turnover outside 9 am to 9 pm is $50 extra, so hosts know the cost of each changeover before guests arrive.`,
+    price: `From ${P.airbnbFrom}; linen $30 per bedroom; urgent +$50`,
+    priced: true,
+    cta: estimator("airbnb-cleaning"),
     whoFor: ["Airbnb and Stayz hosts", "Holiday-let managers in Kiama, Gerringong and Shellharbour Village", "Owners who let their home between personal stays"],
     includes: HOME.rooms,
-    addOns: ["Linen change, $30 per bedroom", "Urgent slot outside 9 am–9 pm, $50", ...ADD_ONS.slice(1)],
+    addOns: ["Linen change, $30 per bedroom", "Urgent slot outside 9 am–9 pm, $50", ...extras()],
+    guarantee: GUARANTEE.consumerLaw,
     faqs: [
-      { q: "How much is an Airbnb turnover?", a: `From ${minimum}, GST included, plus $30 a bedroom if we change the linen.` },
+      { q: "How much is an Airbnb turnover?", a: `From ${P.airbnbFrom}, GST included, plus $30 a bedroom if we change the linen.` },
       { q: "Can you clean outside business hours?", a: "Yes. An urgent turnover outside 9 am to 9 pm is $50 extra." },
-      ...CORE_FAQS,
+      GST_FAQ,
+      SCOPE_FAQ,
     ],
   },
   {
@@ -164,13 +223,17 @@ export const SERVICES: ServiceContent[] = [
     h1: "Office cleaning",
     intro: "Shellharbour Cleaning provides scheduled cleaning for small offices and shopfronts in Wollongong, Shellharbour, Kiama and Dapto. Office cleaning is quoted per site after we see the space, because floor area, kitchens, bathrooms and visit frequency vary between businesses, and every clean comes with a GST tax invoice.",
     price: "Quoted per site",
+    priced: false,
+    cta: estimator("office-cleaning"),
     whoFor: ["Small offices and professional practices", "Shopfronts and studios", "Businesses that want cleaning before or after hours"],
     includes: [{ name: "Typical office clean", tasks: ["Desks and shared surfaces wiped", "Kitchen and breakout area cleaned", "Bathrooms cleaned and restocked", "Bins emptied", "Floors vacuumed and mopped"] }],
-    addOns: ["Interior windows", "Carpet steam cleaning"],
+    addOns: ["Window cleaning", "Carpet steam cleaning"],
+    guarantee: GUARANTEE.consumerLaw,
     faqs: [
       { q: "How is office cleaning priced?", a: "Per site, after we see the space and agree the task list and how often you want cleaning." },
       { q: "Can you clean after hours?", a: "Yes, bookings run 9 am to 9 pm, 7 days, and other times can be arranged." },
-      ...CORE_FAQS,
+      GST_FAQ,
+      SCOPE_FAQ,
     ],
   },
 ];

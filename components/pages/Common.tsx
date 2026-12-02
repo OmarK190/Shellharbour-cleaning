@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Breadcrumb, type Crumb } from "@/components/layout/Breadcrumb";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { faqJsonLd } from "@/lib/seo/schema";
+import { QUOTE_PROMISE } from "@/content/policy";
 
 export function PageShell({
   crumbs,
@@ -54,7 +55,27 @@ export function FaqBlock({ faqs, title = "Questions people ask" }: { faqs: { q: 
   );
 }
 
-export function CtaBand({ text = "See your price in three taps. No name or card needed until you choose a day." }: { text?: string }) {
+/**
+ * Policy wording that must read the same on every page (quote promise, guarantee terms).
+ * Marked data-shared-copy so the duplicate-paragraph check treats it as intentional.
+ */
+export function SharedCopy({ children, className = "max-w-prose" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <p data-shared-copy="" className={className}>
+      {children}
+    </p>
+  );
+}
+
+export function QuotePromise() {
+  return (
+    <Section title="Our quote promise">
+      <SharedCopy className="max-w-prose rounded-card bg-sand p-4">{QUOTE_PROMISE}</SharedCopy>
+    </Section>
+  );
+}
+
+export function CtaBand({ text = "See a starting price in a few taps, then contact us for your confirmed quote. No name or card needed to see a price." }: { text?: string }) {
   return (
     <section className="mt-16 rounded-card bg-deep-water p-8 text-paper">
       <p className="font-display text-2xl font-bold">Ready when you are</p>

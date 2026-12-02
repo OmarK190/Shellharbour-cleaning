@@ -7,7 +7,8 @@ import { getHub } from "@/content/locations";
 import { SITE, siteUrl } from "@/config/site";
 import { pageMeta } from "@/lib/seo/registry";
 import { JsonLd } from "@/components/layout/JsonLd";
-import { PageShell, Section, FaqBlock, CtaBand, Ticks } from "@/components/pages/Common";
+import { PageShell, Section, FaqBlock, CtaBand, Ticks, QuotePromise, SharedCopy } from "@/components/pages/Common";
+import { serviceOfferJsonLd } from "@/lib/seo/schema";
 
 export const dynamicParams = false;
 
@@ -28,6 +29,7 @@ export default async function CityServicePage({ params }: { params: Promise<{ sl
   const h = getHub(slug);
   const path = `/${slug}/${service}/`;
   const siblings = CITY_SERVICES.filter((c) => c.service === service && c.hub !== slug);
+  const offer = serviceOfferJsonLd(s.slug, `${s.name} ${h.name}`, `${siteUrl()}${path}`);
 
   return (
     <PageShell
@@ -38,11 +40,11 @@ export default async function CityServicePage({ params }: { params: Promise<{ sl
         { name: `${s.name} ${h.name}`, path },
       ]}
       h1={`${s.name} ${h.name}`}
-      intro={`Shellharbour Cleaning provides ${s.name.toLowerCase()} in ${h.name} at the same published price as the rest of the Illawarra: ${s.price}. ${combo.local}`}
+      intro={`Shellharbour Cleaning provides ${s.name.toLowerCase()} in ${h.name} at the same published starting prices as the rest of the Illawarra: ${s.price}. ${combo.local}`}
     >
       <p className="mt-6">
-        <Link href={`/book-now/?service=${s.slug}&area=${h.slug}`} data-event="quote_started" data-hub={h.slug} className="rounded-control bg-coral px-6 py-3 font-semibold text-paper hover:brightness-95">
-          See my price in {h.name}
+        <Link href={`${s.cta.href}&area=${h.slug}`} data-event="quote_started" data-hub={h.slug} className="rounded-control bg-coral px-6 py-3 font-semibold text-paper hover:brightness-95">
+          {s.cta.label} in {h.name}
         </Link>
       </p>
       <Section title={`What's included in ${s.name.toLowerCase()} in ${h.name}`}>
@@ -56,6 +58,17 @@ export default async function CityServicePage({ params }: { params: Promise<{ sl
             </div>
           ))}
         </div>
+      </Section>
+      {s.priced && <QuotePromise />}
+      <Section title="Guarantee">
+        <SharedCopy>{s.guarantee}</SharedCopy>
+        {s.slug === "end-of-lease-cleaning" && (
+          <p className="mt-3">
+            <Link href="/guarantee/" className="font-semibold text-escarpment underline underline-offset-2">
+              Read the bond-clean guarantee conditions
+            </Link>
+          </p>
+        )}
       </Section>
       <Section title={`Suburbs covered in ${h.name}`}>
         <ul className="flex max-w-prose flex-wrap gap-x-3 gap-y-1">
@@ -96,6 +109,7 @@ export default async function CityServicePage({ params }: { params: Promise<{ sl
           provider: { "@id": `${siteUrl()}/#organization` },
           areaServed: { "@type": "City", name: `${SITE.hubs.find((x) => x.slug === h.slug)!.name}, NSW` },
           url: `${siteUrl()}${path}`,
+          ...(offer ? { offers: offer } : {}),
         }}
       />
     </PageShell>

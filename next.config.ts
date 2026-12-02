@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { RETIRED_ROUTES } from "./config/retired-routes";
 
 // Cache Components is off: on the Cloudflare Workers runtime it hangs page renders
 // (Next warns its setTimeout() implementation is unsupported). This site is static
@@ -14,6 +15,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
+  async redirects() {
+    // Match each retired path with or without its trailing slash; query strings pass through.
+    return RETIRED_ROUTES.map((r) => ({ source: r.source.replace(/\/$/, ""), destination: r.destination, permanent: true }));
+  },
   async headers() {
     const headers = isProduction
       ? securityHeaders

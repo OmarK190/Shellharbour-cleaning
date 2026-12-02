@@ -110,4 +110,8 @@ describe("check-duplicates", () => {
     const f = duplicates([{ path: "/a/", html: page("<h1>A</h1>" + para) }, { path: "/b/", html: page("<h1>B</h1>" + para) }], ctx).join(" ");
     expect(f).toMatch(/duplicate/);
   });
+  test("ignores policy wording marked data-shared-copy", () => {
+    const shared = '<p data-shared-copy="">' + "word ".repeat(30).trim() + "</p>";
+    expect(duplicates([{ path: "/a/", html: page("<h1>A</h1>" + shared) }, { path: "/b/", html: page("<h1>B</h1>" + shared) }], ctx)).toEqual([]);
+  });
 });

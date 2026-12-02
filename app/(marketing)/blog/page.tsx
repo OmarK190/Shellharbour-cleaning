@@ -18,7 +18,7 @@ export default function BlogIndexPage() {
       <div className="mx-auto max-w-content px-4 pb-20">
         <h1 className="text-4xl font-bold md:text-5xl">Cleaning guides and price advice for the Illawarra</h1>
         <p className="mt-4 max-w-prose text-lg">
-          Shellharbour Cleaning publishes plain-English guides on cleaning prices, end of lease cleaning and NDIS cleaning for
+          Shellharbour Cleaning publishes plain-English guides on cleaning prices, end of lease cleaning and carpet cleaning for
           households in Wollongong, Shellharbour, Kiama and Dapto. Every price in these guides matches our published price list.
         </p>
         <ul className="mt-10 grid gap-6 md:grid-cols-2">

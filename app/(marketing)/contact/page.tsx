@@ -13,7 +13,7 @@ export default function ContactPage() {
       pageType="company"
       crumbs={[{ name: "Contact", path: "/contact/" }]}
       h1="Contact Shellharbour Cleaning"
-      intro={`Shellharbour Cleaning takes bookings ${SITE.hours.display} for homes and small offices in Shellharbour, Kiama, Dapto and Wollongong. The fastest way to a price is the price calculator, which shows your fixed price in three taps.`}
+      intro={`Shellharbour Cleaning answers enquiries ${SITE.hours.display} for homes, new builds and small offices in Shellharbour, Kiama, Dapto and Wollongong. Contact us with a short description and photos of the property for a quote; the price estimator shows a starting price in a few taps.`}
     >
       <Section title="How to reach us">
         <ul className="max-w-prose space-y-2">
@@ -28,9 +28,9 @@ export default function ContactPage() {
             </li>
           )}
           <li>
-            Prices and booking:{" "}
+            Starting prices:{" "}
             <Link href="/book-now/" className="text-escarpment underline">
-              see your price
+              price estimator
             </Link>
           </li>
           <li>Hours: {SITE.hours.display}</li>

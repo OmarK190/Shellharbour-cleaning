@@ -41,27 +41,29 @@ export type PageEntry = {
 export const PAGES: PageEntry[] = [
   {
     path: "/",
-    title: "House Cleaning Illawarra | From $121 | Shellharbour Cleaning",
+    title: "House Cleaning Illawarra | Shellharbour Cleaning",
     description:
-      "House, end of lease and deep cleaning in Shellharbour, Kiama, Dapto and Wollongong. Published prices from $121 and a free re-clean if we miss a spot.",
+      "House, end of lease, deep and new build cleaning in Shellharbour, Kiama, Dapto and Wollongong. Regular cleans from $225, end of lease from $300, incl. GST.",
     primaryKeyword: "house cleaning illawarra",
     pageType: "home",
     indexable: true,
-    updated: "2026-11-19",
+    updated: "2026-11-30",
   },
 ];
 
 const V1 = "2026-11-19";
+/** Pricing and service-structure update. */
+const PRICING_UPDATE = "2026-11-30";
 
 PAGES.push(
   {
     path: "/services/",
-    title: "Cleaning Services Illawarra | Prices From $121",
-    description: "Every Shellharbour Cleaning service with its published price: regular, deep, end of lease, carpet, NDIS, Airbnb and office cleaning across the Illawarra.",
+    title: "Cleaning Services Illawarra | Shellharbour Cleaning",
+    description: "Every Shellharbour Cleaning service with its starting price: regular, deep, end of lease, carpet, new build, pressure washing, Airbnb and office cleaning.",
     primaryKeyword: "cleaning services illawarra",
     pageType: "company",
     indexable: true,
-    updated: V1,
+    updated: PRICING_UPDATE,
   },
   ...SERVICES.map(
     (s): PageEntry => ({
@@ -71,7 +73,7 @@ PAGES.push(
       primaryKeyword: s.name.toLowerCase(),
       pageType: "service",
       indexable: true,
-      updated: V1,
+      updated: PRICING_UPDATE,
     }),
   ),
   {
@@ -91,26 +93,26 @@ PAGES.push(
       primaryKeyword: `cleaners ${h.slug}`,
       pageType: "hub",
       indexable: true,
-      updated: V1,
+      updated: PRICING_UPDATE,
     }),
   ),
   {
     path: "/pricing/",
-    title: "Cleaning Prices Illawarra | From $121, GST Included",
-    description: "Every Shellharbour Cleaning price in one place: regular $60.50/hr, end of lease $190–$410, deep from $181.50, carpet from $50 a room. GST included.",
+    title: "Cleaning Prices Illawarra | Starting Prices, GST Incl.",
+    description: "Shellharbour Cleaning starting prices: end of lease and deep $300–$800, regular $225–$600 by property size, carpet $70 a room. Ex and incl GST.",
     primaryKeyword: "cleaning prices illawarra",
     pageType: "pricing",
     indexable: true,
-    updated: V1,
+    updated: PRICING_UPDATE,
   },
   {
     path: "/book-now/",
-    title: "See Your Cleaning Price | Shellharbour Cleaning",
-    description: "Pick your service, bedrooms and bathrooms to see your fixed Shellharbour Cleaning price for homes in Shellharbour, Kiama, Dapto and Wollongong.",
+    title: "Cleaning Price Estimator | Shellharbour Cleaning",
+    description: "Pick your service and property size to see a Shellharbour Cleaning starting price for homes in Shellharbour, Kiama, Dapto and Wollongong.",
     primaryKeyword: "book a cleaner illawarra",
     pageType: "pricing",
     indexable: true,
-    updated: V1,
+    updated: PRICING_UPDATE,
   },
   {
     path: "/reviews/",
@@ -119,16 +121,16 @@ PAGES.push(
     primaryKeyword: "shellharbour cleaning reviews",
     pageType: "company",
     indexable: true,
-    updated: V1,
+    updated: PRICING_UPDATE,
   },
   {
     path: "/guarantee/",
-    title: "Our Re-Clean Guarantee | Shellharbour Cleaning",
-    description: "Report a missed area within 24 hours with photos: we reply within 48 hours, re-clean free, and refund in full within 15 days if you are still unhappy.",
+    title: "Bond-Clean Guarantee | Shellharbour Cleaning",
+    description: "End of lease cleans only: report a missed checklist item within 24 hours with photos and we re-clean free, with a refund if you are still unhappy.",
     primaryKeyword: "cleaning guarantee",
     pageType: "company",
     indexable: true,
-    updated: V1,
+    updated: PRICING_UPDATE,
   },
   {
     path: "/about/",
@@ -137,7 +139,7 @@ PAGES.push(
     primaryKeyword: "about shellharbour cleaning",
     pageType: "company",
     indexable: true,
-    updated: V1,
+    updated: PRICING_UPDATE,
   },
   {
     path: "/privacy/",
@@ -151,11 +153,11 @@ PAGES.push(
   {
     path: "/terms/",
     title: "Terms of Service | Shellharbour Cleaning",
-    description: "The terms that apply to Shellharbour Cleaning bookings: pricing, payment, cancellations, the re-clean guarantee and refunds.",
+    description: "The terms that apply to Shellharbour Cleaning jobs: quotes, pricing, extras, payment, cancellations, the bond-clean guarantee and refunds.",
     primaryKeyword: "shellharbour cleaning terms",
     pageType: "legal",
     indexable: true,
-    updated: V1,
+    updated: PRICING_UPDATE,
   },
   ...GUIDES.map(
     (g): PageEntry => ({ path: `/${g.slug}/`, title: g.title, description: g.description, primaryKeyword: g.primaryKeyword, pageType: g.pageType, indexable: true, updated: g.updated }),
@@ -168,32 +170,32 @@ PAGES.push(
       primaryKeyword: `${c.service.replace(/-/g, " ")} ${c.hub}`,
       pageType: "service-in-city",
       indexable: true,
-      updated: V1,
+      updated: PRICING_UPDATE,
     }),
   ),
   {
     path: "/faq/",
     title: "Cleaning FAQ | Shellharbour Cleaning",
-    description: "Answers about booking, prices, payment, cancellations and the re-clean guarantee for Shellharbour Cleaning in Shellharbour, Kiama, Dapto and Wollongong.",
+    description: "Answers about quotes, prices, payment, cancellations and the bond-clean guarantee for Shellharbour Cleaning in Shellharbour, Kiama, Dapto and Wollongong.",
     primaryKeyword: "shellharbour cleaning faq",
     pageType: "company",
     indexable: true,
-    updated: V1,
+    updated: PRICING_UPDATE,
   },
   {
     path: "/contact/",
     title: "Contact Shellharbour Cleaning",
-    description: "Contact Shellharbour Cleaning: hours, service areas in Shellharbour, Kiama, Dapto and Wollongong, ABN, and the fastest way to get your price.",
+    description: "Contact Shellharbour Cleaning for a quote: hours, service areas in Shellharbour, Kiama, Dapto and Wollongong, and our ABN.",
     primaryKeyword: "contact shellharbour cleaning",
     pageType: "company",
     indexable: true,
-    updated: V1,
+    updated: PRICING_UPDATE,
   },
   {
     path: "/facts/",
     title: "Shellharbour Cleaning Facts | Prices, Areas, ABN",
     description:
-      "Verified facts about Shellharbour Cleaning: services, prices from $121, service areas in the Illawarra, hours, ABN, guarantee and payment terms.",
+      "Verified facts about Shellharbour Cleaning: services, starting prices, service areas in the Illawarra, hours, ABN, guarantee and payment terms.",
     primaryKeyword: "shellharbour cleaning",
     pageType: "facts",
     indexable: true,
@@ -203,7 +205,7 @@ PAGES.push(
     path: "/blog/",
     title: "Cleaning Guides and Price Advice | Shellharbour Cleaning",
     description:
-      "Cleaning prices, end of lease advice and NDIS guides for Wollongong, Shellharbour, Kiama and Dapto, written by Shellharbour Cleaning.",
+      "Cleaning prices, end of lease advice and carpet cleaning guides for Wollongong, Shellharbour, Kiama and Dapto, written by Shellharbour Cleaning.",
     primaryKeyword: "cleaning advice illawarra",
     pageType: "blog",
     indexable: true,

@@ -4,11 +4,10 @@ import type { Post } from "./types";
 import { endOfLeaseCleaningCost } from "./end-of-lease-cleaning-cost";
 import { howMuchDoesCarpetCleaningCost } from "./how-much-does-carpet-cleaning-cost";
 import { houseCleaningPricesWollongong } from "./house-cleaning-prices-wollongong";
-import { doesNdisCoverCleaning } from "./does-ndis-cover-cleaning";
 
 export type { Post } from "./types";
 
-export const POSTS: Post[] = [endOfLeaseCleaningCost, howMuchDoesCarpetCleaningCost, houseCleaningPricesWollongong, doesNdisCoverCleaning];
+export const POSTS: Post[] = [endOfLeaseCleaningCost, howMuchDoesCarpetCleaningCost, houseCleaningPricesWollongong];
 
 export function getPost(slug: string): Post {
   const post = POSTS.find((p) => p.slug === slug);

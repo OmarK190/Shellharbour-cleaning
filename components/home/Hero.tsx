@@ -1,14 +1,11 @@
 import Link from "next/link";
 import { HOME } from "@/content/home";
-import { PRICE_FROM, END_OF_LEASE_MAX_CENTS, EXAMPLE_3BED_2BATH_REGULAR_CENTS, formatAud } from "@/lib/pricing/rates";
+import { PRICE_TEXT as P } from "@/lib/pricing/rates";
 
 const PRICE_ROWS = [
-  { label: "Regular clean, 2-hour minimum", value: formatAud(PRICE_FROM["regular-cleaning"]!) },
-  { label: "3 bed, 2 bath regular clean", value: formatAud(EXAMPLE_3BED_2BATH_REGULAR_CENTS) },
-  {
-    label: "End of lease, by home size",
-    value: `${formatAud(PRICE_FROM["end-of-lease-cleaning"]!)}–${formatAud(END_OF_LEASE_MAX_CENTS)}`,
-  },
+  { label: "Regular clean, studio", value: `From ${P.regularFrom}` },
+  { label: "Regular clean, 3 bedrooms", value: `From ${P.regular3Bed}` },
+  { label: "End of lease, studio to 4 bedrooms", value: `${P.eolFrom}–${P.eolTop}` },
 ];
 
 export function Hero() {
@@ -41,8 +38,8 @@ export function Hero() {
             </Link>
           </div>
         </div>
-        <aside aria-label="Published prices" className="self-start rounded-card bg-paper p-6 shadow-lift">
-          <p className="font-display text-xl font-bold text-deep-water">Published prices, GST included</p>
+        <aside aria-label="Starting prices" className="self-start rounded-card bg-paper p-6 shadow-lift">
+          <p className="font-display text-xl font-bold text-deep-water">Starting prices, GST included</p>
           <dl className="mt-4 divide-y divide-sea-glass">
             {PRICE_ROWS.map((row) => (
               <div key={row.label} className="flex items-baseline justify-between gap-4 py-3">
